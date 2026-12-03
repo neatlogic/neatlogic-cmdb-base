@@ -12,6 +12,7 @@
 
 package neatlogic.framework.cmdb.crossover;
 
+import neatlogic.framework.cmdb.dto.cientity.CiEntityInspectVo;
 import neatlogic.framework.cmdb.dto.cientity.CiEntityVo;
 import neatlogic.framework.cmdb.dto.transaction.CiEntityTransactionVo;
 import neatlogic.framework.crossover.ICrossoverService;
@@ -20,6 +21,9 @@ import java.util.HashMap;
 import java.util.List;
 
 public interface ICiEntityCrossoverService extends ICrossoverService {
+    /** 写入资源巡检状态及对应告警；仅传资源和作业时，按该作业最新报告刷新并保留巡检时间。 */
+    void updateInspectStatus(CiEntityInspectVo inspection);
+
     CiEntityVo getCiEntityById(Long ciId, Long ciEntityId);
 
     CiEntityVo getCiEntityById(CiEntityVo ciEntityVo);
