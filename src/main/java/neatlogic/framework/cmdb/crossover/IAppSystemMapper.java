@@ -23,6 +23,9 @@ public interface IAppSystemMapper extends ICrossoverService {
 
     AppSystemVo getAppSystemById(Long id);
 
+    /** 列出资源中心应用配置项的基本信息。 */
+    List<AppSystemVo> listAppSystems();
+
     List<AppSystemVo> getAppSystemListByIdList(List<Long> idList);
 
     AppModuleVo getAppModuleByAbbrName(String abbrName);
